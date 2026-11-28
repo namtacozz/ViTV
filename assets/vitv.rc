@@ -1,0 +1,33 @@
+#include <winver.h>
+
+1 ICON "vitv.ico"
+1 24 "vitv.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "ViTV"
+            VALUE "FileDescription",  "ViTV - Bộ gõ tiếng Việt siêu nhẹ cho Windows"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "ViTV"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 ViTV"
+            VALUE "OriginalFilename", "ViTV.exe"
+            VALUE "ProductName",      "ViTV"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

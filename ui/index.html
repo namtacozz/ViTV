@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ViTV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="notebook-app app-shell">
+    <!-- Single Sleek Draggable Cozy Top Header Bar -->
+    <header class="cozy-header" id="cozyHeader">
+      <!-- Far Left: Compact V Việt / E Anh Switcher -->
+      <div class="header-col header-left">
+        <div class="header-micro-row">
+          <img class="brand-logo" src="data:image/png;base64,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" alt="ViTV">
+          <span class="header-brand">ViTV</span>
+          <span class="version-tag mono" id="versionPill">v1.0.0</span>
+          <span class="admin-tag" id="adminHeaderPill" hidden>Admin</span>
+        </div>
+        <div class="mode-switcher" role="group" aria-label="Chế độ gõ Anh Việt">
+          <button type="button" class="mode-btn mode-v is-active" id="modeBtnV" aria-pressed="true">
+            <span class="mode-letter">V</span>
+            <span class="mode-caption">Việt</span>
+          </button>
+          <button type="button" class="mode-btn mode-e" id="modeBtnE" aria-pressed="false">
+            <span class="mode-letter">E</span>
+            <span class="mode-caption">Anh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Middle: Compact Kiểu gõ (...) & Bảng mã -->
+      <div class="header-col header-middle">
+        <div class="selector-field selector-method">
+          <label class="selector-label" for="inputMethodSelect">Kiểu gõ</label>
+          <div class="select-with-action">
+            <div class="select-wrap">
+              <select id="inputMethodSelect" class="cozy-select" aria-label="Kiểu gõ"></select>
+            </div>
+            <button type="button" class="icon-btn honey-btn" id="openCustomMethodBtn" title="Chỉnh sửa kiểu gõ tự định nghĩa" aria-label="Tùy chỉnh kiểu gõ">
+              <span class="dots-label">...</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="selector-field selector-charset">
+          <label class="selector-label" for="charsetSelect">Bảng mã</label>
+          <div class="select-wrap">
+            <select id="charsetSelect" class="cozy-select" aria-label="Bảng mã"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Far Right: Đóng & Thoát -->
+      <div class="header-col header-right">
+        <div class="header-micro-row header-micro-right" aria-hidden="true">&nbsp;</div>
+        <div class="header-actions">
+          <button type="button" class="cozy-btn subtle-btn action-close-btn" id="closeWinBtn" title="Ẩn xuống khay hệ thống">Đóng</button>
+          <button type="button" class="cozy-btn exit-btn" id="exitAppBtn" title="Thoát hoàn toàn ViTV">Thoát</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notebook File Folder Tabs + Seamless Page Sheet -->
+    <div class="notebook-body">
+      <div class="notebook-folder">
+        <nav class="folder-tabs" role="tablist" aria-label="Danh mục cài đặt">
+          <button type="button" class="folder-tab is-active" role="tab" aria-selected="true" data-tab="typing" id="navTabTyping">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/>
+              <path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5"/>
+              <path d="M9.5 14.5h5"/>
+            </svg>
+            <span class="tab-label">Gõ phím</span>
+          </button>
+
+          <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="hotkeys" id="navTabHotkeys">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>
+            </svg>
+            <span class="tab-label">Phím tắt</span>
+          </button>
+
+          <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="apps" id="navTabApps">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+            </svg>
+            <span class="tab-label">Ứng dụng</span>
+          </button>
+
+          <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab="system" id="navTabSystem">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/>
+            </svg>
+            <span class="tab-label">Hệ thống</span>
+          </button>
+        </nav>
+
+        <!-- Main Notebook Page Sheet -->
+        <main class="notebook-sheet">
+          <div class="sheet-scroll" id="contentPane">
+
+            <!-- TAB 1: GÕ PHÍM -->
+            <section class="tab-panel is-active" id="panel-typing" role="tabpanel" aria-labelledby="navTabTyping">
+              <div class="bento-stack">
+                <article class="inner-card">
+                  <div class="card-band">
+                    <h2 class="card-heading">Đặt dấu</h2>
+                  </div>
+                  <div class="card-body">
+                    <label class="setting-row" for="toggleModernTone">
+                      <div class="setting-info">
+                        <span class="setting-title">Đặt dấu kiểu mới</span>
+                        <span class="setting-desc">Ví dụ oà, uý, uỵ thay cho òa, úy, ụy (Hoà, Thuý, Thuỵ)</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleModernTone">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+
+                    <label class="setting-row" for="toggleFreeTone">
+                      <div class="setting-info">
+                        <span class="setting-title">Đặt dấu tự do</span>
+                        <span class="setting-desc">Đặt dấu tự do sau nguyên âm hoặc cuối từ</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleFreeTone">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+
+                    <label class="setting-row" for="toggleAutoCap">
+                      <div class="setting-info">
+                        <span class="setting-title">Tự động viết hoa sau "Enter . ! ?"</span>
+                        <span class="setting-desc">Viết hoa chữ cái đầu câu mới</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleAutoCap">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+                  </div>
+                </article>
+
+                <article class="inner-card">
+                  <div class="card-band">
+                    <h2 class="card-heading">Chính tả &amp; Phụ âm</h2>
+                  </div>
+                  <div class="card-body">
+                    <label class="setting-row" for="toggleAllowFjwz">
+                      <div class="setting-info">
+                        <span class="setting-title">Cho phép 'f j w z' làm phụ âm</span>
+                        <span class="setting-desc">Cho phép gõ f, j, w, z làm phụ âm tiếng Việt khi kiểm tra chính tả</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleAllowFjwz">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+
+                    <label class="setting-row" for="toggleSpellCheck">
+                      <div class="setting-info">
+                        <span class="setting-title">Kiểm tra chính tả thông minh</span>
+                        <span class="setting-desc">Tự giữ nguyên từ tiếng Anh không hợp lệ theo vần tiếng Việt</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleSpellCheck">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- TAB 2: PHÍM TẮT -->
+            <section class="tab-panel" id="panel-hotkeys" role="tabpanel" aria-labelledby="navTabHotkeys" hidden>
+              <div class="bento-stack">
+                <article class="inner-card" id="cardHotkeyEv">
+                  <div class="card-band card-band-split">
+                    <h2 class="card-heading">Chuyển Anh / Việt (E / V)</h2>
+                    <span class="combo-preview mono" id="previewHotkeyEv">Ctrl + Shift</span>
+                  </div>
+                  <div class="card-body hotkey-body">
+                    <p class="inline-desc">Chuyển nhanh giữa chế độ gõ tiếng Việt và tiếng Anh ở bất kỳ ứng dụng nào.</p>
+
+                    <div class="hotkey-builder">
+                      <div class="modifier-group" role="group" aria-label="Phím bổ trợ">
+                        <label class="keycap-check"><input type="checkbox" data-hk="ev" data-mod="ctrl"><span>Ctrl</span></label>
+                        <label class="keycap-check"><input type="checkbox" data-hk="ev" data-mod="shift"><span>Shift</span></label>
+                        <label class="keycap-check"><input type="checkbox" data-hk="ev" data-mod="alt"><span>Alt</span></label>
+                        <label class="keycap-check"><input type="checkbox" data-hk="ev" data-mod="win"><span>Win</span></label>
+                      </div>
+
+                      <span class="plus-sep" aria-hidden="true">+</span>
+
+                      <div class="capture-group">
+                        <button type="button" class="capture-pill mono" id="captureKeyEv" data-hk="ev">Không</button>
+                        <button type="button" class="clear-key-btn" id="clearKeyEv" data-hk="ev" title="Xoá phím phụ" aria-label="Xoá phím phụ">&times;</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="inner-card" id="cardHotkeyRestore">
+                  <div class="card-band card-band-split">
+                    <h2 class="card-heading">Khôi phục từ gốc</h2>
+                    <span class="combo-preview mono" id="previewHotkeyRestore">Không</span>
+                  </div>
+                  <div class="card-body hotkey-body">
+                    <p class="inline-desc">Khôi phục lại các ký tự ASCII gốc của từ vừa gõ khi bộ gõ chuyển dấu ngoài ý muốn.</p>
+
+                    <div class="hotkey-builder">
+                      <div class="modifier-group" role="group" aria-label="Phím bổ trợ">
+                        <label class="keycap-check"><input type="checkbox" data-hk="restore" data-mod="ctrl"><span>Ctrl</span></label>
+                        <label class="keycap-check"><input type="checkbox" data-hk="restore" data-mod="shift"><span>Shift</span></label>
+                        <label class="keycap-check"><input type="checkbox" data-hk="restore" data-mod="alt"><span>Alt</span></label>
+                        <label class="keycap-check"><input type="checkbox" data-hk="restore" data-mod="win"><span>Win</span></label>
+                      </div>
+
+                      <span class="plus-sep" aria-hidden="true">+</span>
+
+                      <div class="capture-group">
+                        <button type="button" class="capture-pill mono" id="captureKeyRestore" data-hk="restore">Không</button>
+                        <button type="button" class="clear-key-btn" id="clearKeyRestore" data-hk="restore" title="Xoá phím phụ" aria-label="Xoá phím phụ">&times;</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <p class="hotkey-tip">Nhấn vào ô phím để ghi phím mới. Nhấn Esc hoặc Backspace để xoá phím phụ.</p>
+              </div>
+            </section>
+
+            <!-- TAB 3: ỨNG DỤNG -->
+            <section class="tab-panel" id="panel-apps" role="tabpanel" aria-labelledby="navTabApps" hidden>
+              <div class="bento-stack">
+                <article class="inner-card">
+                  <div class="card-band card-band-toggle">
+                    <div class="setting-info">
+                      <div class="title-with-badge">
+                        <h2 class="card-heading">Loại trừ ứng dụng tự động</h2>
+                        <span class="inline-badge mono" id="activeExeChip" hidden></span>
+                      </div>
+                      <span class="setting-desc">Tự nhớ trạng thái E/V riêng cho từng ứng dụng và chuyển đổi linh động khi chuyển cửa sổ</span>
+                    </div>
+                    <label class="doodle-switch" aria-label="Loại trừ ứng dụng tự động">
+                      <input type="checkbox" id="toggleAutoAppSwitch">
+                      <span class="switch-track"><span class="switch-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="card-body">
+                    <div class="add-row">
+                      <div class="combo-input-wrap">
+                        <input type="text" id="appModeInput" class="cozy-input mono" list="runningAppsDatalist" placeholder="Chọn hoặc nhập tên (vd: code.exe)">
+                        <datalist id="runningAppsDatalist"></datalist>
+                        <button type="button" class="icon-btn subtle-btn" id="refreshRunningAppsBtn1" title="Làm mới danh sách ứng dụng đang mở" aria-label="Làm mới ứng dụng đang mở">
+                          <svg class="mini-icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+                        </button>
+                      </div>
+                      <div class="add-row-controls">
+                        <div class="mini-seg" id="newAppModeSeg">
+                          <button type="button" class="mini-seg-btn is-active" data-vn="true">V</button>
+                          <button type="button" class="mini-seg-btn" data-vn="false">E</button>
+                        </div>
+                        <button type="button" class="cozy-btn honey-btn" id="addAppModeBtn">+ Thêm</button>
+                      </div>
+                    </div>
+
+                    <div class="running-chips" id="runningAppsChips" aria-label="Ứng dụng đang mở"></div>
+
+                    <div class="rule-list" id="appModesList"></div>
+                  </div>
+                </article>
+
+                <article class="inner-card">
+                  <div class="card-body compact-body">
+                    <label class="setting-row single-row" for="toggleGameMode">
+                      <div class="setting-info">
+                        <span class="setting-title">Chế độ game</span>
+                        <span class="setting-desc">Tự nhận diện game và gửi phím theo cách tương thích với game</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleGameMode">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+                  </div>
+                </article>
+
+                <article class="inner-card">
+                  <div class="card-band card-band-toggle">
+                    <div class="setting-info">
+                      <h2 class="card-heading">Trường hợp đặc biệt</h2>
+                      <span class="setting-desc">Sử dụng cách gửi phím riêng cho từng ứng dụng bên dưới</span>
+                    </div>
+                    <label class="doodle-switch" aria-label="Trường hợp đặc biệt">
+                      <input type="checkbox" id="toggleSpecialCases">
+                      <span class="switch-track"><span class="switch-thumb"></span></span>
+                    </label>
+                  </div>
+                  <div class="card-body">
+                    <div class="add-row">
+                      <div class="combo-input-wrap">
+                        <input type="text" id="specialCaseInput" class="cozy-input mono" list="runningAppsDatalist" placeholder="Chọn hoặc nhập tên (vd: brave.exe)">
+                        <button type="button" class="icon-btn subtle-btn" id="refreshRunningAppsBtn2" title="Làm mới danh sách ứng dụng đang mở" aria-label="Làm mới ứng dụng đang mở">
+                          <svg class="mini-icon" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+                        </button>
+                      </div>
+                      <div class="add-row-controls">
+                        <div class="select-wrap strategy-select-wrap">
+                          <select id="specialStrategySelect" class="cozy-select" aria-label="Chiến lược gửi phím"></select>
+                        </div>
+                        <button type="button" class="cozy-btn honey-btn" id="addSpecialCaseBtn">+ Thêm</button>
+                      </div>
+                    </div>
+
+                    <div class="rule-list" id="specialCasesList"></div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- TAB 4: HỆ THỐNG -->
+            <section class="tab-panel" id="panel-system" role="tabpanel" aria-labelledby="navTabSystem" hidden>
+              <div class="bento-stack">
+                <article class="inner-card">
+                  <div class="card-band">
+                    <h2 class="card-heading">Khởi động</h2>
+                  </div>
+                  <div class="card-body">
+                    <label class="setting-row" for="toggleRunAsAdmin">
+                      <div class="setting-info">
+                        <div class="title-with-badge">
+                          <span class="setting-title">Chạy với quyền admin</span>
+                          <span class="inline-badge" id="adminInlineBadge"></span>
+                        </div>
+                        <span class="setting-desc">Cần thiết để gõ tiếng Việt trong ứng dụng và game chạy quyền Quản trị</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleRunAsAdmin">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+
+                    <div class="confirm-band" id="adminRelaunchBanner" hidden>
+                      <div class="confirm-text">
+                        <strong>Khởi chạy lại với quyền Admin ngay?</strong>
+                        <span>Windows sẽ hiện hộp thoại UAC để cấp quyền nâng cao cho ViTV.</span>
+                      </div>
+                      <div class="confirm-actions">
+                        <button type="button" class="cozy-btn subtle-btn" id="cancelRelaunchAdminBtn">Để sau</button>
+                        <button type="button" class="cozy-btn honey-btn" id="confirmRelaunchAdminBtn">Khởi chạy lại</button>
+                      </div>
+                    </div>
+
+                    <label class="setting-row" for="toggleStartWithWindows">
+                      <div class="setting-info">
+                        <span class="setting-title">Khởi động cùng Windows</span>
+                        <span class="setting-desc">Tự động chạy ViTV mỗi khi đăng nhập máy tính</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleStartWithWindows">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+
+                    <label class="setting-row" for="toggleShowOnStartup">
+                      <div class="setting-info">
+                        <span class="setting-title">Hiện cửa sổ cài đặt khi khởi động</span>
+                        <span class="setting-desc">Tắt mục này để ViTV chạy gọn nhẹ dưới khay hệ thống</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleShowOnStartup">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+                  </div>
+                </article>
+
+                <article class="inner-card">
+                  <div class="card-band">
+                    <h2 class="card-heading">Giao diện &amp; Âm thanh</h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="setting-row non-clickable">
+                      <div class="setting-info">
+                        <span class="setting-title">Chế độ màu</span>
+                        <span class="setting-desc">Kem ấm, Than mực tối hoặc theo Windows</span>
+                      </div>
+                      <div class="seg-control" id="themeSegmented" role="group" aria-label="Chế độ màu">
+                        <button type="button" class="seg-btn is-active" data-theme-mode="System">Hệ thống</button>
+                        <button type="button" class="seg-btn" data-theme-mode="Light">Sáng</button>
+                        <button type="button" class="seg-btn" data-theme-mode="Dark">Tối</button>
+                      </div>
+                    </div>
+
+                    <label class="setting-row" for="toggleSoundNotify">
+                      <div class="setting-info">
+                        <span class="setting-title">Âm thanh thông báo</span>
+                        <span class="setting-desc">Phát âm thanh êm nhẹ khi chuyển đổi chế độ V và E</span>
+                      </div>
+                      <span class="doodle-switch">
+                        <input type="checkbox" id="toggleSoundNotify">
+                        <span class="switch-track"><span class="switch-thumb"></span></span>
+                      </span>
+                    </label>
+
+                    <div class="setting-row non-clickable sound-preset-row" id="soundPresetRow">
+                      <div class="setting-info">
+                        <span class="setting-title">Âm thanh chuyển đổi</span>
+                        <span class="setting-desc">Chọn âm sắc yêu thích khi chuyển V / E</span>
+                      </div>
+                      <div class="sound-controls">
+                        <div class="select-wrap sound-select-wrap">
+                          <select id="soundPresetSelect" class="cozy-select" aria-label="Âm thanh chuyển đổi"></select>
+                        </div>
+                        <button type="button" class="cozy-btn honey-btn" id="testSoundBtn">Nghe thử</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Input Method Modal -->
+  <div class="modal-backdrop" id="customMethodModal" hidden role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="customModalTitle">Kiểu gõ tự định nghĩa</h2>
+        <button type="button" class="icon-btn subtle-btn" id="closeCustomModalBtn" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="inline-desc">Nhập phím kích hoạt cho từng dấu và chữ ghép (1 ký tự, ví dụ: s, f, r, x, j hoặc 1, 2, 3, 4, 5).</p>
+
+        <div class="custom-grid">
+          <div class="custom-col">
+            <h3 class="custom-subhead">Dấu thanh</h3>
+            <label class="custom-row"><span>Dấu sắc (á)</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="acute"></label>
+            <label class="custom-row"><span>Dấu huyền (à)</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="grave"></label>
+            <label class="custom-row"><span>Dấu hỏi (ả)</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="hook"></label>
+            <label class="custom-row"><span>Dấu ngã (ã)</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="tilde"></label>
+            <label class="custom-row"><span>Dấu nặng (ạ)</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="dot"></label>
+            <label class="custom-row"><span>Xoá dấu</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="remove_tone"></label>
+          </div>
+
+          <div class="custom-col">
+            <h3 class="custom-subhead">Chữ ghép &amp; Dấu mũ</h3>
+            <label class="custom-row"><span>Chữ â</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="a_circumflex"></label>
+            <label class="custom-row"><span>Chữ ê</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="e_circumflex"></label>
+            <label class="custom-row"><span>Chữ ô</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="o_circumflex"></label>
+            <label class="custom-row"><span>Chữ đ</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="d_stroke"></label>
+            <label class="custom-row"><span>Dấu ă, ơ, ư</span><input type="text" maxlength="2" class="cozy-input mono custom-key-input" data-cm="horn_breve"></label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button type="button" class="cozy-btn subtle-btn" id="resetCustomTelexBtn">Mẫu Telex</button>
+          <button type="button" class="cozy-btn subtle-btn" id="resetCustomVniBtn">Mẫu VNI</button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="cozy-btn subtle-btn" id="cancelCustomModalBtn">Đóng</button>
+          <button type="button" class="cozy-btn honey-btn" id="saveCustomModalBtn">Lưu &amp; Áp dụng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flat Cozy Toast Pill -->
+  <div class="cozy-toast" id="cozyToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
